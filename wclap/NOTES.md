@@ -19,6 +19,7 @@ author's own 11 tests pass, too.
   the host from the audio thread. A host that ignores restarts keeps the old latency, the sound changes all the same.
 - What the page and the audio both use is atomic, and a state is loaded as a whole or not at all. The original is made for hosts with one thread.
 - An input sample that is not a number counts as silence. Before, a single one muted the plugin until the next activation.
+- A parameter value that is not a finite number is ignored. Before, one for Output muted the plugin until the next activation.
 - The font Lato is in the bundle. The original loads it from Google with every opening of the editor.
 
 ## What to know

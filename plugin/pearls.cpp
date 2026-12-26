@@ -1,4 +1,4 @@
-// Pearls: a granular texture effect, Mutable Instruments' Beads (Emilie Gillet, MIT) as a plain CLAP plugin with a
+// Pearls: a granular texture effect, Beads by Emilie Gillet (MIT) as a plain CLAP plugin with a
 // webview, no JUCE. Beads' DSP (external/eurorack/beads/dsp) runs as on the module: at the rate its quality setting
 // gives the codec (48, 32 or 24 kHz), in the module's blocks (a 4 kHz block rate), with the
 // pots' smoothing. The host's audio is resampled to that rate and back; the latency is the resampling's and a block's.
@@ -268,6 +268,7 @@ static int wanted_media(const Pearls *self) {return static_cast<int>(self->value
 static int wanted_mono(const Pearls *self) {return static_cast<int>(self->values[P_RECORD]);}
 
 static void set_value(Pearls *self, uint32_t index, double value) {
+    if (!std::isfinite(value)) {return;} // a NaN would stay in the sound until the next activation
     self->values[index] = constrain(PARAMS[index], value);
     if (index == P_QUALITY || index == P_RECORD) {
         self->restart = wanted_media(self) != self->media || wanted_mono(self) != self->mono;
