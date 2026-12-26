@@ -24,3 +24,4 @@ author's own 11 tests pass, too.
 ## What to know
 
 - A change of Quality or Record empties the recording, as in the original.
+- Not tested: in a DAW, in openDAW, and with a host that really restarts the plugin for a new latency (only in a small test host of our own).

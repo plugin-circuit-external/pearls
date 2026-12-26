@@ -1,12 +1,16 @@
 version = "1.0.0"
 title = "Pearls"
-description = "A granular texture effect: it records its input and plays it back as clouds of grains or as a delay, through a reverb"
+description = "A granular texture effect after Beads by Emilie Gillet: it records its input and plays it back as clouds of grains or as a delay, through a reverb"
 authors = ["André Michelle", "Emilie Gillet"]
 license = "MIT"
 homepage = "https://github.com/andremichelle/open-webclap/tree/main/ports/pearls"
-notice = """This is a modified copy of Pearls by André Michelle, ports/pearls in https://github.com/andremichelle/open-webclap at commit
-006dc71da24c7498809fed31e55fb9a16c4519d4. Its sound is Beads by Emilie Gillet. Pearls is not affiliated with or endorsed by Mutable Instruments.
-Changes: built with threads for hosts that run the audio on a thread of its own, the page's font is in the bundle."""
+notice = "Its sound is Beads by Emilie Gillet. Pearls is not affiliated with or endorsed by Mutable Instruments."
+
+[upstream]
+repository = "https://github.com/andremichelle/open-webclap"
+commit = "006dc71da24c7498809fed31e55fb9a16c4519d4"
+copied = true    # only ports/pearls of it
+changes = "Built with threads for hosts that run the audio on a thread of its own, the page's font is in the bundle."
 
 [[component]]
 name = "Beads"
