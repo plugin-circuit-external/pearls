@@ -1,0 +1,34 @@
+version = "1.0.0"
+title = "Pearls"
+description = "A granular texture effect: it records its input and plays it back as clouds of grains or as a delay, through a reverb"
+authors = ["André Michelle", "Emilie Gillet"]
+license = "MIT"
+homepage = "https://github.com/andremichelle/open-webclap/tree/main/ports/pearls"
+notice = """This is a modified copy of Pearls by André Michelle, ports/pearls in https://github.com/andremichelle/open-webclap at commit
+006dc71da24c7498809fed31e55fb9a16c4519d4. Its sound is Beads by Emilie Gillet. Pearls is not affiliated with or endorsed by Mutable Instruments.
+Changes: built with threads for hosts that run the audio on a thread of its own, the page's font is in the bundle."""
+
+[[component]]
+name = "Beads"
+license = "MIT"
+url = "https://github.com/pichenettes/eurorack"
+revision = "f4cfa7697095a28d292bff758beb51deb49b5a86"
+note = "its DSP code"
+paths = ["eurorack/beads"]
+notice = ["eurorack/beads/dsp/processor.cc:1-25"]
+
+[[component]]
+name = "stmlib"
+license = "MIT"
+url = "https://github.com/pichenettes/stmlib"
+revision = "e3bd7c9cc00e4364166f9905c0509b6ffd0535ec"
+paths = ["eurorack/stmlib"]
+notice = ["eurorack/stmlib/LICENSE"]
+
+[[component]]
+name = "Lato"
+kind = "font"
+license = "OFL-1.1"
+url = "https://github.com/google/fonts/tree/main/ofl/lato"
+paths = ["page/fonts"]
+notice = ["page/fonts/OFL.txt"]
